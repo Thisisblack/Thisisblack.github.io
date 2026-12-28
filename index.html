@@ -8,15 +8,19 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" type="image/png" href="./favicon.png">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohammed Sherif Al Aswad">
+<meta property="og:url" content="https://thisisblack.github.io/">
 <meta property="og:title" content="Mohammed Sherif Al Aswad — Portfolio 2027">
 <meta property="og:description" content="Creative Director & Art Director. Browse 24 branding, social media, poster, and photography case studies.">
-<meta property="og:image" content="./og-preview.jpg">
+<meta property="og:image" content="https://thisisblack.github.io/og-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Mohammed Sherif Al Aswad — Portfolio 2027">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mohammed Sherif Al Aswad — Portfolio 2027">
 <meta name="twitter:description" content="Creative Director & Art Director. Browse 24 branding, social media, poster, and photography case studies.">
-<meta name="twitter:image" content="./og-preview.jpg">
+<meta name="twitter:image" content="https://thisisblack.github.io/og-preview.jpg">
 
 <meta name="claude:search" content="Interactive portfolio website of Mohammed Sherif Al Aswad, creative director and art director. Browse branding, social media, poster and photography projects in a dark editorial style with red and gold accents.">
 <style>
@@ -277,6 +281,29 @@ footer .wolf{width:40px;height:40px;color:var(--red)}
 .cpill.cv-pill:before{background:var(--cream)}
 .cpill.cv-pill:hover,.cpill.cv-pill:focus-visible{color:var(--black);border-color:var(--cream)}
 
+
+/* Present Mode button & full-screen deck */
+.present-btn{padding:9px 18px;border-radius:99px;border:1px solid var(--red);background:var(--red);color:var(--cream);font-size:12px;font-weight:700;letter-spacing:.16em;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.present-btn:hover{background:var(--cream);color:var(--black);border-color:var(--cream)}
+.present-ov{position:fixed;inset:0;z-index:120;background:#050505;display:none;flex-direction:column;color:var(--cream)}
+.present-ov.on{display:flex}
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px var(--pad);border-bottom:1px solid rgba(239,236,228,.12)}
+.p-head .p-title{font-family:var(--display);font-size:clamp(18px,2.2vw,28px);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-head .p-actions{display:flex;align-items:center;gap:10px}
+.p-ctrl{padding:8px 16px;border-radius:99px;border:1px solid rgba(239,236,228,.28);font-size:12px;font-weight:700;letter-spacing:.14em;white-space:nowrap;transition:background .2s,color .2s}
+.p-ctrl:hover{background:var(--cream);color:var(--black)}
+.p-ctrl.active{background:var(--red);border-color:var(--red);color:var(--cream)}
+.p-stage{flex:1;min-height:0;display:grid;place-items:center;padding:24px var(--pad);position:relative;overflow:hidden}
+.p-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.65);animation:cardin .45s cubic-bezier(.2,1.1,.3,1)}
+.p-nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(239,236,228,.28);background:rgba(11,11,11,.78);color:var(--cream);font-size:20px;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.p-nav-btn:hover{background:var(--red);border-color:var(--red)}
+.p-prev{left:var(--pad)}
+.p-next{right:var(--pad)}
+.p-foot{display:flex;align-items:center;gap:16px;padding:12px var(--pad) 20px}
+.p-bar{flex:1;height:3px;background:rgba(239,236,228,.16);border-radius:99px;overflow:hidden}
+.p-bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s ease}
+.p-count{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--gold);white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -350,7 +377,7 @@ footer .wolf{width:40px;height:40px;color:var(--red)}
 </main>
 
 <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="ctitle">
-  <div class="ctop"><button class="back" id="back">← Back</button><span class="idx" id="idx"></span><h2 class="ctitle" id="ctitle"></h2></div>
+  <div class="ctop"><button class="back" id="back">← Back</button><span class="idx" id="idx"></span><button class="present-btn" id="presentBtn" type="button" aria-label="Open presentation mode">▶ PRESENT</button><h2 class="ctitle" id="ctitle"></h2></div>
   <div class="strip" id="strip"></div>
   <div class="cfoot"><div class="bar"><i id="stripbar"></i></div><span class="scroll-cue" id="scrollcue">SCROLL FOR MORE →</span><button class="arrow" data-strip="-1" aria-label="Scroll back">←</button><button class="arrow" data-strip="1" aria-label="Scroll forward">→</button><button class="next" id="next"></button></div>
 </div>
@@ -800,6 +827,91 @@ if (deep) openProject(deep[1]);
       s.scrollLeft += e.deltaY;
     }
   }, {passive:false});
+})();
+</script>
+
+
+<div class="present-ov" id="presentOv" role="dialog" aria-modal="true" aria-label="Presentation mode">
+  <div class="p-head">
+    <div class="p-title" id="pTitle">PRESENTATION</div>
+    <div class="p-actions">
+      <button class="p-ctrl" id="pAuto" type="button">AUTO: OFF</button>
+      <button class="p-ctrl" id="pClose" type="button">EXIT ✕</button>
+    </div>
+  </div>
+  <div class="p-stage">
+    <button class="p-nav-btn p-prev" id="pPrev" type="button" aria-label="Previous slide">←</button>
+    <img id="pImg" alt="">
+    <button class="p-nav-btn p-next" id="pNext" type="button" aria-label="Next slide">→</button>
+  </div>
+  <div class="p-foot">
+    <div class="p-bar"><i id="pBar"></i></div>
+    <span class="p-count" id="pCount">01 / 01</span>
+  </div>
+</div>
+<script>
+(function(){
+  const btn = document.getElementById('presentBtn');
+  const ov = document.getElementById('presentOv');
+  const pImg = document.getElementById('pImg');
+  const pTitle = document.getElementById('pTitle');
+  const pCount = document.getElementById('pCount');
+  const pBar = document.getElementById('pBar');
+  const pAuto = document.getElementById('pAuto');
+  const pPrev = document.getElementById('pPrev');
+  const pNext = document.getElementById('pNext');
+  const pClose = document.getElementById('pClose');
+  if(!btn || !ov) return;
+  let slides = [], idx = 0, timer = null;
+
+  function render(){
+    if(!slides.length) return;
+    pImg.style.animation = 'none';
+    void pImg.offsetWidth;
+    pImg.style.animation = '';
+    pImg.src = slides[idx].src;
+    pImg.alt = slides[idx].alt || '';
+    pCount.textContent = String(idx+1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+    pBar.style.width = ((idx+1) / slides.length * 100) + '%';
+  }
+  function stopAuto(){
+    if(timer){ clearInterval(timer); timer = null; }
+    pAuto.textContent = 'AUTO: OFF';
+    pAuto.classList.remove('active');
+  }
+  function toggleAuto(){
+    if(timer){ stopAuto(); return; }
+    pAuto.textContent = 'AUTO: ON';
+    pAuto.classList.add('active');
+    timer = setInterval(()=>{ idx = (idx+1) % slides.length; render(); }, 4000);
+  }
+  function openPresent(){
+    const imgs = [...document.querySelectorAll('#strip .shot img')];
+    if(!imgs.length) return;
+    slides = imgs.map(el => ({ src: el.getAttribute('src'), alt: el.alt }));
+    pTitle.textContent = (document.getElementById('ctitle')?.textContent || 'PRESENTATION');
+    idx = 0;
+    ov.classList.add('on');
+    render();
+    if(ov.requestFullscreen) ov.requestFullscreen().catch(()=>{});
+  }
+  function closePresent(){
+    stopAuto();
+    ov.classList.remove('on');
+    if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+  }
+  btn.addEventListener('click', openPresent);
+  pClose.addEventListener('click', closePresent);
+  pAuto.addEventListener('click', toggleAuto);
+  pPrev.addEventListener('click', ()=>{ if(slides.length){ idx = (idx - 1 + slides.length) % slides.length; render(); }});
+  pNext.addEventListener('click', ()=>{ if(slides.length){ idx = (idx + 1) % slides.length; render(); }});
+  document.addEventListener('keydown', e => {
+    if(!ov.classList.contains('on')) return;
+    if(e.key === 'Escape') closePresent();
+    else if(e.key === 'ArrowRight'){ idx = (idx+1) % slides.length; render(); }
+    else if(e.key === 'ArrowLeft'){ idx = (idx-1+slides.length) % slides.length; render(); }
+    else if(e.key === ' '){ e.preventDefault(); toggleAuto(); }
+  });
 })();
 </script>
 
