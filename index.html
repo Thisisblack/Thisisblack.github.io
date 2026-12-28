@@ -1601,13 +1601,10 @@ if (deep) openProject(deep[1]);
     openProject(PROJECTS[(PROJECTS.indexOf(cur) + 1) % PROJECTS.length].id);
   };
 
-  /* closing the overlay drops the story shell, so a strip project opens clean */
-  new MutationObserver(function () {
-    if (!caseEl.classList.contains('on')) {
-      strip.classList.remove('story');
-      caseEl.classList.remove('story-mode');
-    }
-  }).observe(caseEl, { attributes: true, attributeFilter: ['class'] });
+  /* NOTE: no MutationObserver here. Watching the overlay's class attribute and
+     calling classList.remove() from the callback re-triggers itself (the
+     attribute is written even when nothing changes), which freezes the tab the
+     moment the overlay closes. fill() already clears story mode on every open. */
 
   /* the strip's own wheel handler turns vertical scrolling into sideways
      scrolling; stop those events before they reach it while a story is open */
